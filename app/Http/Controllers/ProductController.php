@@ -12,34 +12,54 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    
+public function index(Request $request)
 {
-    $products = Product::with(['category', 'brand'])
-        ->when($request->search, function ($query, $search) {
-            $query->where('name', 'like', "%{$search}%");
-        })
-        ->when($request->category, function ($query, $category) {
-            $query->where('category_id', $category);
-        })
-        ->when($request->brand, function ($query, $brand) {
-            $query->where('brand_id', $brand);
-        })
-        ->when($request->sort, function ($query, $sort) {
-            if ($sort === 'name') {
-                $query->orderBy('name', 'asc');
-            } elseif ($sort === 'price_low') {
-                $query->orderBy('price', 'asc');
-            } elseif ($sort === 'price_high') {
-                $query->orderBy('price', 'desc');
-            }
-        })
-        ->when(!$request->sort, function ($query) {
-            $query->latest();
-        })
-        ->paginate(12)
-        ->withQueryString();
+    $query = Product::with(['category', 'brand']);
 
-    return view('products.index', compact('products'));
+    // Search by product name
+    if ($request->filled('search')) {
+        $query->where('name', 'like', '%' . $request->search . '%');
+    }
+
+    // Filter by category
+    if ($request->filled('category_id')) {
+        $query->where('category_id', $request->category_id);
+    }
+
+    // Filter by brand
+    if ($request->filled('brand_id')) {
+        $query->where('brand_id', $request->brand_id);
+    }
+
+    // Sorting
+    switch ($request->sort) {
+        case 'price_low':
+            $query->orderBy('price', 'asc');
+            break;
+
+        case 'price_high':
+            $query->orderBy('price', 'desc');
+            break;
+
+        case 'name':
+            $query->orderBy('name', 'asc');
+            break;
+
+        default:
+            $query->latest();
+    }
+
+    $products = $query->paginate(12)->withQueryString();
+
+    $categories = Category::all();
+    $brands = Brand::all();
+
+    return view('products.index', compact(
+        'products',
+        'categories',
+        'brands'
+    ));
 }
 
     /**
