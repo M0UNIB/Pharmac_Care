@@ -16,6 +16,13 @@ use App\Http\Controllers\Admin\DashboardController;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/dashboard', function () {
+    if (auth()->user()->role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect()->route('products.index');
+})->middleware('auth')->name('dashboard');
 
 // Public product routes
 Route::get('/products', [ProductController::class, 'index'])
