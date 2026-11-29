@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
@@ -17,55 +19,80 @@ class OrderController extends Controller
         return view('orders.index', compact('orders'));
     }
     public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'delivery_address' => 'required|string|max:500',
-        ]);
+{
+    $validated = $request->validate([
+        'delivery_address' => 'required|string|max:500',
+    ]);
 
-        $cart = auth()->user()->cart;
+    $cart = auth()->user()->cart;
 
-        if (!$cart || $cart->cartItems()->count() === 0) {
-            return back()->with('error', 'Your cart is empty.');
+    if (!$cart || $cart->cartItems()->count() === 0) {
+        return back()->with('error', 'Your cart is empty.');
+    }
+
+    DB::transaction(function () use ($cart, $validated) {
+
+        $cartItems = $cart->cartItems()->get();
+
+        if ($cartItems->isEmpty()) {
+            throw ValidationException::withMessages([
+                'cart' => 'Your cart is empty.',
+            ]);
         }
 
-        DB::transaction(function () use ($cart, $validated) {
+        $total = 0;
+        $products = [];
 
-            $cartItems = $cart->cartItems()->with('product')->get();
+        // Check stock and calculate the total
+        foreach ($cartItems as $item) {
 
-            $total = 0;
+            $product = Product::whereKey($item->product_id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-            foreach ($cartItems as $item) {
-                if ($item->quantity > $item->product->stock) {
-                    throw new \Exception(
-                        'Insufficient stock for ' . $item->product->name
-                    );
-                }
-
-                $total += $item->quantity * $item->product->price;
+            if ($item->quantity > $product->stock) {
+                throw ValidationException::withMessages([
+                    'stock' => 'Not enough stock for ' . $product->name . '. Available: ' . $product->stock,
+                ]);
             }
 
-            $order = auth()->user()->orders()->create([
-                'total_amount' => $total,
-                'status' => 'pending',
-                'delivery_address' => $validated['delivery_address'],
+            $total += $item->quantity * $product->price;
+
+            $products[] = [
+                'item' => $item,
+                'product' => $product,
+            ];
+        }
+
+        // Create the order
+        $order = auth()->user()->orders()->create([
+            'total_amount' => $total,
+            'status' => 'pending',
+            'delivery_address' => $validated['delivery_address'],
+        ]);
+
+        // Create order items and decrease stock
+        foreach ($products as $data) {
+
+            $item = $data['item'];
+            $product = $data['product'];
+
+            $order->orderItems()->create([
+                'product_id' => $product->id,
+                'quantity' => $item->quantity,
+                'unit_price' => $product->price,
             ]);
 
-            foreach ($cartItems as $item) {
-                $order->orderItems()->create([
-                    'product_id' => $item->product_id,
-                    'quantity' => $item->quantity,
-                    'unit_price' => $item->product->price,
-                ]);
+            $product->decrement('stock', $item->quantity);
+        }
 
-                $item->product->decrement('stock', $item->quantity);
-            }
+        // Empty the cart after successful order
+        $cart->cartItems()->delete();
+    });
 
-            $cart->cartItems()->delete();
-        });
-
-        return redirect()->route('orders.index')
-            ->with('success', 'Order placed successfully.');
-    }
+    return redirect()->route('orders.index')
+        ->with('success', 'Your order has been placed successfully!');
+}
     public function show(string $id)
     {
         $order = auth()->user()->orders()

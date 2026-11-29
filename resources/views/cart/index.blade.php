@@ -15,6 +15,13 @@
                 {{ session('error') }}
             </div>
         @endif
+        @if($errors->any())
+    <div class="bg-red-100 text-red-700 p-4 rounded mb-4">
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
         @if($cartItems->isEmpty())
 
@@ -109,6 +116,33 @@
                             Clear Cart
                         </button>
                     </form>
+                    <form action="{{ route('orders.store') }}" method="POST" class="mt-6 text-left">
+    @csrf
+
+    <label for="delivery_address" class="block font-semibold mb-2">
+        Delivery Address
+    </label>
+
+    <textarea
+        name="delivery_address"
+        id="delivery_address"
+        rows="3"
+        required
+        maxlength="500"
+        placeholder="Enter your full delivery address..."
+        class="w-full rounded-lg border-gray-300"
+    >{{ old('delivery_address') }}</textarea>
+
+    @error('delivery_address')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+
+    <button type="submit"
+            style="background-color: #15803d; color: white;"
+            class="w-full mt-4 py-3 rounded-lg font-bold">
+        <span style="color: white !important;">Place Order</span>
+    </button>
+</form>
                 </div>
 
             </div>
