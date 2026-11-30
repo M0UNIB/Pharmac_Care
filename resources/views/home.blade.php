@@ -19,6 +19,7 @@
             <a href="{{ route('home') }}" class="hover:text-green-700">Home</a>
             <a href="{{ route('products.index') }}" class="hover:text-green-700">Products</a>
             <a href="{{ route('categories.index') }}" class="hover:text-green-700">Categories</a>
+            <a href="{{ route('brands.index') }}" class="hover:text-green-700">Brands</a>     
 
             @auth
                 <a href="{{ route('cart.index') }}" class="hover:text-green-700">Cart</a>
