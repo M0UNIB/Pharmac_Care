@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -12,7 +11,10 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\OrderManagementController;
 
+Route::patch('/admin/orders/{id}/status', [OrderController::class, 'updateStatus'])
+    ->whereNumber('id')->name('admin.orders.updateStatus');
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/dashboard', function () {
@@ -28,21 +30,24 @@ Route::get('/products', [ProductController::class, 'index'])
     ->name('products.index');
 
 Route::get('/products/{id}', [ProductController::class, 'show'])
+    ->whereNumber('id')
     ->name('products.show');
 
 // Public category routes
 Route::get('/categories', [CategoryController::class, 'index'])
-    ->name('categories.index');
+    ->name('categories.index'); 
 
 Route::get('/categories/{id}', [CategoryController::class, 'show'])
+    ->whereNumber('id')
     ->name('categories.show');
+
+Route::get('/brands/{id}', [BrandController::class, 'show'])
+    ->whereNumber('id')
+    ->name('brands.show');
 
 // Public brand routes
 Route::get('/brands', [BrandController::class, 'index'])
     ->name('brands.index');
-
-Route::get('/brands/{id}', [BrandController::class, 'show'])
-    ->name('brands.show');
 
 // Authenticated customer routes
 Route::middleware('auth')->group(function () {
@@ -95,6 +100,10 @@ Route::middleware('auth')->group(function () {
         // Brand management
         Route::resource('brands', BrandController::class)
             ->except(['index', 'show']);
+
+        // Order management
+        Route::get('/admin/orders', [OrderManagementController::class, 'index'])
+            ->name('admin.orders.index');
     });
 });
 

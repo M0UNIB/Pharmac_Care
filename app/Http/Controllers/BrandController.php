@@ -12,7 +12,7 @@ class BrandController extends Controller
      */
     public function index()
     {
-        $brands = Brand::latest()->paginate(10);
+        $brands = Brand::withCount('products')->latest()->paginate(10);
 
         return view('brands.index', compact('brands'));
     }

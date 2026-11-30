@@ -20,6 +20,7 @@
             <a href="{{ route('products.index') }}" class="text-green-700 font-semibold">Products</a>
 
             @auth
+            <a href="{{ route('categories.index') }}">Categories</a>
                 <a href="{{ route('cart.index') }}">Cart</a>
                 <a href="{{ route('favorites.index') }}">Favorites</a>
                 <a href="{{ route('orders.index') }}">My Orders</a>
@@ -33,6 +34,13 @@
     <main class="max-w-7xl mx-auto px-6 py-10">
 
         <h1 class="text-3xl font-bold mb-2">Our Products</h1>
+        @if(auth()->check() && auth()->user()->role === 'admin')
+    <a href="{{ route('products.create') }}"
+       style="background:#15803d;color:white;"
+       class="inline-block px-5 py-3 rounded-lg font-bold mb-6">
+        + Add New Product
+    </a>
+@endif
         <p class="text-gray-500 mb-8">
             Discover our healthcare and wellness products.
         </p>
@@ -154,6 +162,26 @@
    class="block text-center font-bold py-3 rounded-lg mt-4">
     <span style="color: white !important;">View Details</span>
 </a>
+@if(auth()->check() && auth()->user()->role === 'admin')
+    <div class="flex gap-2 mt-3">
+        <a href="{{ route('products.edit', $product->id) }}"
+           class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+            Edit
+        </a>
+
+        <form action="{{ route('products.destroy', $product->id) }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this product?')">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                    class="bg-red-600 text-white px-4 py-2 rounded-lg">
+                Delete
+            </button>
+        </form>
+    </div>
+@endif
 
                     </div>
                 </div>

@@ -6,6 +6,29 @@
         </h2>
     </x-slot>
 
+<div class="flex flex-wrap gap-4 mb-8">
+    <a href="{{ route('products.index') }}"
+       class="bg-green-600 text-white px-5 py-3 rounded-lg font-bold">
+        Manage Products
+    </a>
+
+    <a href="{{ route('categories.index') }}"
+       class="bg-blue-600 text-white px-5 py-3 rounded-lg font-bold">
+        Manage Categories
+    </a>
+
+    <a href="{{ route('brands.index') }}"
+       class="bg-purple-600 text-white px-5 py-3 rounded-lg font-bold">
+        Manage Brands
+    </a>
+
+    <a href="{{ route('admin.orders.index') }}"
+       class="bg-gray-700 text-white px-5 py-3 rounded-lg font-bold">
+        View Orders
+    </a>
+</div>
+
+
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 

@@ -101,4 +101,18 @@ class OrderController extends Controller
 
         return view('orders.show', compact('order'));
     }
+    public function updateStatus(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:pending,processing,shipped,delivered,cancelled',
+        ]);
+
+        $order = Order::findOrFail($id);
+
+        $order->update([
+            'status' => $validated['status'],
+        ]);
+
+        return back()->with('success', 'Order status updated successfully.');
+    }
 }
