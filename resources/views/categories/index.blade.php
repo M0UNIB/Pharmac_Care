@@ -1,299 +1,185 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Categories | PharmaCare</title>
+<x-app-layout>
+    <div class="min-h-screen bg-gray-50 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+            <div class="flex flex-wrap justify-between items-end gap-5 mb-10">
+                <div>
+                    <span class="text-green-700 font-semibold text-sm uppercase tracking-wider">
+                        Find What You Need
+                    </span>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f0fdf4;
-            color: #1f2937;
-        }
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">
+                        Product Categories
+                        <span class="text-green-600">✦</span>
+                    </h1>
 
-        nav {
-            background: #166534;
-            color: white;
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a:hover {
-            color: #bbf7d0;
-        }
-
-        main {
-            max-width: 1150px;
-            margin: auto;
-            padding: 45px 20px;
-            min-height: 75vh;
-        }
-
-        h1 {
-            color: #14532d;
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #64748b;
-            margin-bottom: 30px;
-        }
-
-        .add-button {
-            display: inline-block;
-            background: #15803d;
-            color: white;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-bottom: 30px;
-        }
-
-        .add-button:hover {
-            background: #166534;
-        }
-
-        .success {
-            background: #dcfce7;
-            color: #166534;
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin-bottom: 22px;
-        }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px;
-        }
-
-        .category-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            border-top: 4px solid #16a34a;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .category-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 7px 18px rgba(0,0,0,0.1);
-        }
-
-        .category-card h2 {
-            color: #14532d;
-            font-size: 22px;
-            margin: 0 0 12px;
-        }
-
-        .product-count {
-            color: #64748b;
-            margin-bottom: 22px;
-        }
-
-        .view-button {
-            display: block;
-            background: #15803d;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            padding: 11px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-        .view-button:hover {
-            background: #166534;
-        }
-
-        .actions {
-            display: flex;
-            gap: 16px;
-            margin-top: 18px;
-        }
-
-        .actions a,
-        .actions button {
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 0;
-        }
-
-        .edit {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        .delete {
-            color: #dc2626;
-        }
-
-        .empty {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            color: #64748b;
-        }
-
-        footer {
-            background: #14532d;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
-
-        @media(max-width: 600px) {
-            nav {
-                padding: 18px 20px;
-            }
-
-            .nav-links {
-                gap: 14px;
-            }
-
-            h1 {
-                font-size: 27px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<nav>
-    <a href="{{ route('home') }}" class="logo">PharmaCare</a>
-
-    <div class="nav-links">
-        <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('products.index') }}">Products</a>
-        <a href="{{ route('categories.index') }}">Categories</a>
-        <a href="{{ route('brands.index') }}">Brands</a>
-
-        @if(auth()->check())
-            <a href="{{ route('profile.edit') }}">Profile</a>
-        @endif
-    </div>
-</nav>
-
-<main>
-
-    <h1>Product Categories</h1>
-    <p class="subtitle">
-        Explore our products by category.
-    </p>
-
-    @if(session('success'))
-        <div class="success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(auth()->check() && auth()->user()->role === 'admin')
-        <a href="{{ route('categories.create') }}" class="add-button">
-            + Add New Category
-        </a>
-    @endif
-
-    @if($categories->count())
-
-        <div class="category-grid">
-
-            @foreach($categories as $category)
-
-                <div class="category-card">
-
-                    <h2>{{ $category->name }}</h2>
-
-                    <p class="product-count">
-                        {{ $category->products_count }}
-                        {{ $category->products_count == 1 ? 'product' : 'products' }}
+                    <p class="text-gray-500 mt-2">
+                        Explore our products and discover what suits your needs.
                     </p>
+                </div>
 
-                    <a href="{{ route('categories.show', $category->id) }}"
-                       class="view-button">
-                        View Products
+                @if(auth()->check() && auth()->user()->role === 'admin')
+                    <a href="{{ route('categories.create') }}"
+                       class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-3 rounded-xl transition shadow-sm">
+                        + Add New Category
                     </a>
+                @endif
+            </div>
 
-                    @if(auth()->check() && auth()->user()->role === 'admin')
+            @if(session('success'))
+                <div class="bg-green-50 border border-green-200 text-green-800 px-5 py-4 rounded-xl mb-6">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                        <div class="actions">
+            @if(session('error'))
+                <div class="bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-xl mb-6">
+                    {{ session('error') }}
+                </div>
+            @endif
 
-                            <a href="{{ route('categories.edit', $category->id) }}"
-                               class="edit">
-                                Edit
-                            </a>
+            @if($categories->count())
 
-                            <form action="{{ route('categories.destroy', $category->id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Delete this category?')">
-                                @csrf
-                                @method('DELETE')
+                <div class="mb-6">
+                    <p class="text-gray-600">
+                        Explore
+                        <span class="font-bold text-green-700">{{ $categories->total() }}</span>
+                        product categories.
+                    </p>
+                </div>
 
-                                <button type="submit" class="delete">
-                                    Delete
-                                </button>
-                            </form>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
+                    @foreach($categories as $category)
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                            <div class="bg-green-50 p-7 flex items-center gap-4">
+
+                                <div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center">
+                                    <span class="text-3xl">
+                                        @switch(strtolower($category->name))
+                                            @case('medicines')
+                                                💊
+                                                @break
+
+                                            @case('vitamins & supplements')
+                                                🌿
+                                                @break
+
+                                            @case('personal care')
+                                                🧴
+                                                @break
+
+                                            @case('medical equipment')
+                                                🩺
+                                                @break
+
+                                            @default
+                                                🏷️
+                                        @endswitch
+                                    </span>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <h2 class="text-xl font-extrabold text-gray-900 break-words">
+                                        {{ $category->name }}
+                                    </h2>
+
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        Product Category
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="p-6">
+
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-gray-500 text-sm">
+                                        Available Products
+                                    </span>
+
+                                    <span class="bg-green-100 text-green-800 font-bold text-sm px-4 py-2 rounded-full">
+                                        {{ $category->products_count }}
+                                        {{ $category->products_count == 1 ? 'Product' : 'Products' }}
+                                    </span>
+                                </div>
+
+                                <a href="{{ route('categories.show', $category->id) }}"
+                                   class="block text-center bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-xl transition mb-4">
+                                    View Products →
+                                </a>
+
+                                @if(auth()->check() && auth()->user()->role === 'admin')
+
+                                    <div class="flex items-center justify-center gap-5 pt-4 border-t border-gray-100">
+
+                                        <a href="{{ route('categories.edit', $category->id) }}"
+                                           class="text-blue-600 hover:text-blue-800 font-semibold text-sm transition">
+                                            Edit
+                                        </a>
+
+                                        <form action="{{ route('categories.destroy', $category->id) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Delete this category?')">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="text-red-600 hover:text-red-800 font-semibold text-sm transition">
+                                                Delete
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                @endif
+
+                            </div>
                         </div>
 
+                    @endforeach
+
+                </div>
+
+                <div class="mt-10">
+                    {{ $categories->links() }}
+                </div>
+
+            @else
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+
+                    <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🏷️</span>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3">
+                        No Categories Available
+                    </h2>
+
+                    <p class="text-gray-500 mb-7">
+                        There are no product categories registered yet.
+                    </p>
+
+                    @if(auth()->check() && auth()->user()->role === 'admin')
+                        <a href="{{ route('categories.create') }}"
+                           class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-7 py-3 rounded-xl transition">
+                            + Add Your First Category
+                        </a>
+                    @else
+                        <a href="{{ route('products.index') }}"
+                           class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-7 py-3 rounded-xl transition">
+                            Explore Products
+                        </a>
                     @endif
 
                 </div>
 
-            @endforeach
+            @endif
 
         </div>
-
-        <div style="margin-top:30px;">
-            {{ $categories->links() }}
-        </div>
-
-    @else
-
-        <div class="empty">
-            No categories available yet.
-        </div>
-
-    @endif
-
-</main>
-
-<footer>
-    PharmaCare © {{ date('Y') }}. All rights reserved.
-</footer>
-
-</body>
-</html>
+    </div>
+</x-app-layout>

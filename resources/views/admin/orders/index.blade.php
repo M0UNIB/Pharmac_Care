@@ -1,242 +1,210 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Manage Orders | PharmaCare</title>
+<x-app-layout>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0fdf4;
-            margin: 0;
-            padding: 35px 20px;
-            color: #1f2937;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            color: #14532d;
-            font-size: 28px;
-            margin: 0;
-        }
-
-        .subtitle {
-            color: #64748b;
-            margin-top: 8px;
-        }
-
-        .order {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            border-left: 5px solid #16a34a;
-        }
-
-        .order-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 15px;
-            margin-bottom: 15px;
-        }
-
-        .order h3 {
-            color: #14532d;
-            font-size: 20px;
-            margin: 0;
-        }
-
-        .details p {
-            margin: 10px 0;
-            color: #475569;
-        }
-
-        .details strong {
-            color: #1f2937;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        select {
-            padding: 11px 15px;
-            border: 1px solid #d1d5db;
-            border-radius: 7px;
-            background: white;
-            min-width: 180px;
-        }
-
-        button {
-            background: #15803d;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #166534;
-        }
-
-        .back {
-            display: inline-block;
-            background: #374151;
-            color: white;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 7px;
-            font-weight: bold;
-            margin-top: 25px;
-        }
-
-        .success {
-            background: #dcfce7;
-            color: #166534;
-            padding: 13px 18px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .empty {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            color: #64748b;
-        }
-
-        .pagination {
-            margin-top: 25px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="header">
+    <x-slot name="header">
         <div>
-            <h1>Manage Customer Orders</h1>
-            <p class="subtitle">View customer orders and update their status.</p>
+            <h2 class="font-bold text-2xl text-green-800">
+                Order Management
+            </h2>
+            <p class="text-sm text-gray-500 mt-1">
+                Manage and track customer orders.
+            </p>
         </div>
+    </x-slot>
 
-        <a href="{{ route('admin.dashboard') }}"
-           style="background:#15803d;color:white;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold;">
-            Back to Dashboard
-        </a>
-    </div>
+    <div class="bg-gray-50 min-h-screen py-10">
 
-    @if(session('success'))
-        <div class="success">
-            {{ session('success') }}
-        </div>
-    @endif
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    @forelse($orders as $order)
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8">
 
-        <div class="order">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">
+                        Customer Orders
+                    </h1>
+                    <p class="text-gray-500 mt-2">
+                        Review orders and manage their delivery progress.
+                    </p>
+                </div>
 
-            <div class="order-header">
-                <h3>Order #{{ $order->id }}</h3>
+                <a href="{{ route('admin.dashboard') }}"
+                   class="inline-flex items-center justify-center bg-green-700 hover:bg-green-800 text-white px-5 py-3 rounded-xl font-semibold transition">
+                    ← Back to Dashboard
+                </a>
 
-                <span class="status">
-                    {{ ucfirst($order->status) }}
-                </span>
             </div>
 
-            <div class="details">
-                <p>
-                    <strong>Customer:</strong>
-                    {{ $order->user->name }}
-                </p>
+            @if(session('success'))
+                <div class="bg-green-100 border border-green-200 text-green-800 p-4 rounded-xl mb-6">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">✓</span>
+                        <p class="font-semibold">{{ session('success') }}</p>
+                    </div>
+                </div>
+            @endif
 
-                <p>
-                    <strong>Total:</strong>
-                    {{ number_format($order->total_amount, 3) }} TND
-                </p>
+            @if($errors->any())
+                <div class="bg-red-50 border border-red-200 text-red-800 p-5 rounded-xl mb-6">
+                    <p class="font-bold mb-2">
+                        Unable to update order:
+                    </p>
 
-                <p>
-                    <strong>Delivery Address:</strong>
-                    {{ $order->delivery_address }}
-                </p>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @forelse($orders as $order)
+
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition p-6 mb-6">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-gray-100">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-2xl">
+                                🛍️
+                            </div>
+
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">
+                                    Order #{{ $order->id }}
+                                </h3>
+
+                                <p class="text-sm text-gray-500 mt-1">
+                                    {{ $order->created_at->format('M d, Y - H:i') }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        @php
+                            $statusColors = [
+                                'pending' => 'bg-yellow-100 text-yellow-700',
+                                'processing' => 'bg-blue-100 text-blue-700',
+                                'shipped' => 'bg-indigo-100 text-indigo-700',
+                                'delivered' => 'bg-green-100 text-green-700',
+                                'cancelled' => 'bg-red-100 text-red-700',
+                            ];
+                        @endphp
+
+                        <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-bold {{ $statusColors[strtolower($order->status)] ?? 'bg-gray-100 text-gray-700' }}">
+                            {{ ucfirst($order->status) }}
+                        </span>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-6">
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+                                Customer
+                            </p>
+
+                            <p class="font-semibold text-gray-800">
+                                {{ $order->user->name }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+                                Order Total
+                            </p>
+
+                            <p class="text-xl font-bold text-green-700">
+                                {{ number_format($order->total_amount, 3) }} TND
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+                                Delivery Address
+                            </p>
+
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                {{ $order->delivery_address }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-5">
+
+                        <p class="font-bold text-gray-800 mb-4">
+                            Update Order Status
+                        </p>
+
+                        <form action="{{ route('admin.orders.updateStatus', $order->id) }}"
+                              method="POST"
+                              class="flex flex-col sm:flex-row gap-3">
+
+                            @csrf
+                            @method('PATCH')
+
+                            <select name="status"
+                                    required
+                                    class="flex-1 border border-gray-200 rounded-xl px-4 py-3 bg-white text-gray-700 focus:ring-2 focus:ring-green-500 focus:border-green-500">
+
+                                @if($order->status === 'pending')
+                                    <option value="pending" selected>Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="cancelled">Cancelled</option>
+
+                                @elseif($order->status === 'processing')
+                                    <option value="processing" selected>Processing</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="cancelled">Cancelled</option>
+
+                                @elseif($order->status === 'shipped')
+                                    <option value="shipped" selected>Shipped</option>
+                                    <option value="delivered">Delivered</option>
+
+                                @elseif($order->status === 'delivered')
+                                    <option value="delivered" selected>Delivered</option>
+
+                                @elseif($order->status === 'cancelled')
+                                    <option value="cancelled" selected>Cancelled</option>
+                                @endif
+
+                            </select>
+
+                            <button type="submit"
+                                    class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-xl font-bold transition">
+                                Update Status
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            @empty
+
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 text-center">
+
+                    <div class="text-6xl mb-5">📭</div>
+
+                    <h3 class="text-xl font-bold text-gray-800">
+                        No Orders Found
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+                        Customer orders will appear here when someone makes a purchase.
+                    </p>
+
+                </div>
+
+            @endforelse
+
+            <div class="mt-8">
+                {{ $orders->links() }}
             </div>
 
-            <form class="form"
-                  action="{{ route('admin.orders.updateStatus', $order->id) }}"
-                  method="POST">
-
-                @csrf
-                @method('PATCH')
-
-                <select name="status" required>
-                    <option value="pending" @selected($order->status == 'pending')>Pending</option>
-                    <option value="processing" @selected($order->status == 'processing')>Processing</option>
-                    <option value="shipped" @selected($order->status == 'shipped')>Shipped</option>
-                    <option value="delivered" @selected($order->status == 'delivered')>Delivered</option>
-                    <option value="cancelled" @selected($order->status == 'cancelled')>Cancelled</option>
-                </select>
-
-                <button type="submit">Update Status</button>
-
-            </form>
-
         </div>
-
-    @empty
-
-        <div class="empty">
-            No customer orders found.
-        </div>
-
-    @endforelse
-
-    <div class="pagination">
-        {{ $orders->links() }}
     </div>
 
-</div>
-
-</body>
-</html>
+</x-app-layout>

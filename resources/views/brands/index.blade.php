@@ -1,275 +1,164 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brands | PharmaCare</title>
+<x-app-layout>
+    <div class="min-h-screen bg-gray-50 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <style>
-        * { box-sizing: border-box; }
+            <div class="flex flex-wrap justify-between items-end gap-5 mb-10">
+                <div>
+                    <span class="text-green-700 font-semibold text-sm uppercase tracking-wider">
+                        Trusted Names
+                    </span>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f0fdf4;
-            color: #1f2937;
-        }
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">
+                        Our Product Brands
+                        <span class="text-green-600">✦</span>
+                    </h1>
 
-        nav {
-            background: #166534;
-            color: white;
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a:hover {
-            color: #bbf7d0;
-        }
-
-        main {
-            max-width: 1150px;
-            margin: auto;
-            padding: 45px 20px;
-            min-height: 75vh;
-        }
-
-        .page-header {
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            color: #14532d;
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #64748b;
-        }
-
-        .add-button {
-            display: inline-block;
-            background: #15803d;
-            color: white;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-bottom: 30px;
-        }
-
-        .add-button:hover {
-            background: #166534;
-        }
-
-        .success {
-            background: #dcfce7;
-            color: #166534;
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin-bottom: 22px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px;
-        }
-
-        .brand-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            border-top: 4px solid #16a34a;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .brand-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 7px 18px rgba(0,0,0,0.1);
-        }
-
-        .brand-card h2 {
-            color: #14532d;
-            font-size: 22px;
-            margin: 0 0 12px;
-        }
-
-        .product-count {
-            color: #64748b;
-            margin-bottom: 22px;
-        }
-
-        .actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .actions a, .actions button {
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
-            padding: 0;
-        }
-
-        .view { color: #15803d; }
-        .edit { color: #2563eb; }
-        .delete { color: #dc2626; }
-
-        .empty {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            color: #64748b;
-        }
-
-        footer {
-            background: #14532d;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
-
-        @media(max-width: 600px) {
-            nav { padding: 18px 20px; }
-            .nav-links { gap: 14px; }
-            h1 { font-size: 27px; }
-        }
-    </style>
-</head>
-
-<body>
-
-<nav>
-    <a href="{{ route('home') }}" class="logo">PharmaCare</a>
-
-    <div class="nav-links">
-        <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('products.index') }}">Products</a>
-        <a href="{{ route('categories.index') }}">Categories</a>
-        <a href="{{ route('brands.index') }}">Brands</a>
-
-        @if(auth()->check())
-            <a href="{{ route('profile.edit') }}">Profile</a>
-        @endif
-    </div>
-</nav>
-
-<main>
-
-    <div class="page-header">
-        <h1>Our Product Brands</h1>
-        <p class="subtitle">
-            Discover the brands available in our pharmacy.
-        </p>
-    </div>
-
-    @if(session('success'))
-        <div class="success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(auth()->check() && auth()->user()->role === 'admin')
-        <a href="{{ route('brands.create') }}" class="add-button">
-            + Add New Brand
-        </a>
-    @endif
-
-    @if($brands->count())
-
-        <div class="grid">
-
-            @foreach($brands as $brand)
-
-                <div class="brand-card">
-
-                    <h2>{{ $brand->name }}</h2>
-
-                    <p class="product-count">
-                        {{ $brand->products_count }}
-                        {{ $brand->products_count == 1 ? 'product' : 'products' }}
+                    <p class="text-gray-500 mt-2">
+                        Discover the brands available in our pharmacy.
                     </p>
+                </div>
 
-                    <div class="actions">
+                @if(auth()->check() && auth()->user()->role === 'admin')
+                    <a href="{{ route('brands.create') }}"
+                       class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-3 rounded-xl transition shadow-sm">
+                        + Add New Brand
+                    </a>
+                @endif
+            </div>
 
-                        <a href="{{ route('brands.show', $brand->id) }}"
-                           class="view">
-                            View Products
-                        </a>
+            @if(session('success'))
+                <div class="bg-green-50 border border-green-200 text-green-800 px-5 py-4 rounded-xl mb-6">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                        @if(auth()->check() && auth()->user()->role === 'admin')
+            @if(session('error'))
+                <div class="bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-xl mb-6">
+                    {{ session('error') }}
+                </div>
+            @endif
 
-                            <a href="{{ route('brands.edit', $brand->id) }}"
-                               class="edit">
-                                Edit
-                            </a>
+            @if($brands->count())
 
-                            <form action="{{ route('brands.destroy', $brand->id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Delete this brand?')">
-                                @csrf
-                                @method('DELETE')
+                <div class="mb-6">
+                    <p class="text-gray-600">
+                        Showing
+                        <span class="font-bold text-green-700">{{ $brands->total() }}</span>
+                        available brands.
+                    </p>
+                </div>
 
-                                <button type="submit" class="delete">
-                                    Delete
-                                </button>
-                            </form>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-                        @endif
+                    @foreach($brands as $brand)
 
-                    </div>
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                            <div class="bg-green-50 p-7 flex items-center gap-4">
+                                <div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center">
+                                    <span class="text-3xl font-extrabold text-green-700">
+                                        {{ strtoupper(substr($brand->name, 0, 1)) }}
+                                    </span>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <h2 class="text-xl font-extrabold text-gray-900 break-words">
+                                        {{ $brand->name }}
+                                    </h2>
+
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        Pharmacy Brand
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-gray-500 text-sm">
+                                        Available Products
+                                    </span>
+
+                                    <span class="bg-green-100 text-green-800 font-bold text-sm px-4 py-2 rounded-full">
+                                        {{ $brand->products_count }}
+                                        {{ $brand->products_count == 1 ? 'Product' : 'Products' }}
+                                    </span>
+                                </div>
+
+                                <a href="{{ route('brands.show', $brand->id) }}"
+                                   class="block text-center bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-xl transition mb-4">
+                                    View Products →
+                                </a>
+
+                                @if(auth()->check() && auth()->user()->role === 'admin')
+
+                                    <div class="flex items-center justify-center gap-5 pt-4 border-t border-gray-100">
+
+                                        <a href="{{ route('brands.edit', $brand->id) }}"
+                                           class="text-blue-600 hover:text-blue-800 font-semibold text-sm transition">
+                                            Edit
+                                        </a>
+
+                                        <form action="{{ route('brands.destroy', $brand->id) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Delete this brand?')">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="text-red-600 hover:text-red-800 font-semibold text-sm transition">
+                                                Delete
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                @endif
+
+                            </div>
+                        </div>
+
+                    @endforeach
 
                 </div>
 
-            @endforeach
+                <div class="mt-10">
+                    {{ $brands->links() }}
+                </div>
+
+            @else
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+
+                    <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🏷️</span>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3">
+                        No Brands Available
+                    </h2>
+
+                    <p class="text-gray-500 mb-7">
+                        There are no brands registered in our pharmacy yet.
+                    </p>
+
+                    @if(auth()->check() && auth()->user()->role === 'admin')
+                        <a href="{{ route('brands.create') }}"
+                           class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-7 py-3 rounded-xl transition">
+                            + Add Your First Brand
+                        </a>
+                    @else
+                        <a href="{{ route('products.index') }}"
+                           class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-7 py-3 rounded-xl transition">
+                            Explore Products
+                        </a>
+                    @endif
+
+                </div>
+
+            @endif
 
         </div>
-
-        <div style="margin-top:30px;">
-            {{ $brands->links() }}
-        </div>
-
-    @else
-
-        <div class="empty">
-            No brands available yet.
-        </div>
-
-    @endif
-
-</main>
-
-<footer>
-    PharmaCare © {{ date('Y') }}. All rights reserved.
-</footer>
-
-</body>
-</html>
+    </div>
+</x-app-layout>

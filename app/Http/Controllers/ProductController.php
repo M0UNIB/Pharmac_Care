@@ -45,6 +45,9 @@ public function index(Request $request)
         case 'name':
             $query->orderBy('name', 'asc');
             break;
+        case 'name_desc':
+            $query->orderBy('name', 'desc');
+            break;
 
         default:
             $query->latest();
@@ -161,6 +164,16 @@ public function index(Request $request)
     public function destroy(string $id)
     {
         $product = Product::findOrFail($id);
+
+        if (
+            $product->orderItems()->exists() ||
+            $product->cartItems()->exists() ||
+            $product->favorites()->exists() ||
+            $product->reviews()->exists()
+        ) {
+            return redirect()->route('products.index')
+                ->with('error', 'Cannot delete this product because it is being used in orders, carts, favorites, or reviews.');
+        }
 
         $product->delete();
 

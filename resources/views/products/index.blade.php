@@ -5,553 +5,286 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products | PharmaCare</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f0fdf4;
-            color: #1f2937;
-        }
-
-        nav {
-            background: #166534;
-            color: white;
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a:hover {
-            color: #bbf7d0;
-        }
-
-        main {
-            max-width: 1250px;
-            margin: auto;
-            padding: 45px 20px;
-            min-height: 75vh;
-        }
-
-        .page-header {
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            color: #14532d;
-            font-size: 34px;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #64748b;
-        }
-
-        .add-button {
-            display: inline-block;
-            background: #15803d;
-            color: white;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-top: 18px;
-        }
-
-        .add-button:hover {
-            background: #166534;
-        }
-
-        .filter-box {
-            background: white;
-            padding: 25px;
-            border-radius: 13px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-            margin-bottom: 35px;
-        }
-
-        .filter-box h2 {
-            color: #14532d;
-            margin-top: 0;
-            margin-bottom: 20px;
-            font-size: 20px;
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 15px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            background: white;
-            font-size: 14px;
-            color: #374151;
-        }
-
-        input:focus, select:focus {
-            outline: 2px solid #86efac;
-            border-color: #16a34a;
-        }
-
-        .filter-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .apply-button, .reset-button {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .apply-button {
-            background: #15803d;
-            color: white;
-        }
-
-        .apply-button:hover {
-            background: #166534;
-        }
-
-        .reset-button {
-            background: #e5e7eb;
-            color: #374151;
-        }
-
-        .reset-button:hover {
-            background: #d1d5db;
-        }
-
-        .results-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 22px;
-        }
-
-        .results-header h2 {
-            color: #14532d;
-            font-size: 22px;
-            margin: 0;
-        }
-
-        .results-count {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 23px;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 13px;
-            overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 7px 18px rgba(0,0,0,0.1);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 205px;
-            object-fit: cover;
-            display: block;
-            background: #dcfce7;
-        }
-
-        .no-image {
-            width: 100%;
-            height: 205px;
-            background: #dcfce7;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #64748b;
-        }
-
-        .product-info {
-            padding: 20px;
-        }
-
-        .category-name {
-            color: #15803d;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .product-info h3 {
-            color: #14532d;
-            font-size: 19px;
-            margin: 9px 0 6px;
-        }
-
-        .brand-name {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .price {
-            font-size: 21px;
-            font-weight: bold;
-            color: #166534;
-            margin: 16px 0 8px;
-        }
-
-        .stock {
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .out-stock {
-            color: #dc2626;
-            font-weight: bold;
-        }
-
-        .view-button {
-            display: block;
-            background: #15803d;
-            color: white;
-            text-decoration: none;
-            text-align: center;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-top: 17px;
-        }
-
-        .view-button:hover {
-            background: #166534;
-        }
-
-        .admin-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-            flex-wrap: wrap;
-        }
-
-        .edit-button, .delete-button {
-            border: none;
-            color: white;
-            padding: 9px 15px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .edit-button {
-            background: #2563eb;
-        }
-
-        .delete-button {
-            background: #dc2626;
-        }
-
-        .empty {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            color: #64748b;
-            grid-column: 1 / -1;
-        }
-
-        .pagination {
-            margin-top: 35px;
-        }
-
-        footer {
-            background: #14532d;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
-
-        @media(max-width: 850px) {
-            .filter-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media(max-width: 600px) {
-            nav {
-                padding: 18px 20px;
-            }
-
-            .nav-links {
-                gap: 14px;
-            }
-
-            .filter-grid {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 28px;
-            }
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="bg-gray-50 text-gray-800">
 
-<nav>
-    <a href="{{ route('home') }}" class="logo">PharmaCare</a>
+<nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="{{ route('home') }}" class="text-2xl font-bold text-green-700">
+            PharmaCare
+        </a>
 
-    <div class="nav-links">
-        <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('products.index') }}">Products</a>
-        <a href="{{ route('categories.index') }}">Categories</a>
-        <a href="{{ route('brands.index') }}">Brands</a>
+        <div class="flex items-center gap-5 text-sm font-medium">
+            <a href="{{ route('home') }}" class="hover:text-green-700">Home</a>
+            <a href="{{ route('products.index') }}" class="text-green-700">Products</a>
+            <a href="{{ route('categories.index') }}" class="hover:text-green-700">Categories</a>
+            <a href="{{ route('brands.index') }}" class="hover:text-green-700">Brands</a>
 
-        @auth
-            <a href="{{ route('cart.index') }}">Cart</a>
-            <a href="{{ route('favorites.index') }}">Favorites</a>
-            <a href="{{ route('orders.index') }}">My Orders</a>
-            <a href="{{ route('profile.edit') }}">Profile</a>
-        @else
-            <a href="{{ route('login') }}">Login</a>
-            <a href="{{ route('register') }}">Register</a>
-        @endauth
+            @auth
+                <a href="{{ route('cart.index') }}" class="hover:text-green-700">Cart</a>
+                <a href="{{ route('favorites.index') }}" class="hover:text-green-700">Favorites</a>
+
+                @if(auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="hover:text-green-700">Dashboard</a>
+                @endif
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="text-red-600 hover:text-red-700">Logout</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="hover:text-green-700">Login</a>
+                <a href="{{ route('register') }}"
+                   class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">
+                    Register
+                </a>
+            @endauth
+        </div>
     </div>
 </nav>
 
-<main>
-
-    <div class="page-header">
-        <h1>Our Products</h1>
-
-        <p class="subtitle">
-            Discover our healthcare and wellness products.
+<section class="bg-gradient-to-r from-green-800 to-green-600 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-14">
+        <p class="text-green-100 font-semibold mb-2">YOUR HEALTH, OUR PRIORITY</p>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Products</h1>
+        <p class="text-green-50 max-w-xl">
+            Explore our collection of healthcare products, medicines and everyday essentials.
         </p>
+    </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900">Find what you need</h2>
+            <p class="text-gray-500 mt-1">Browse and discover our products.</p>
+        </div>
 
         @if(auth()->check() && auth()->user()->role === 'admin')
-            <a href="{{ route('products.create') }}" class="add-button">
+            <a href="{{ route('products.create') }}"
+               class="bg-green-700 text-white px-5 py-3 rounded-xl font-semibold hover:bg-green-800 transition">
                 + Add New Product
             </a>
         @endif
     </div>
 
-    <!-- Search and Filters -->
-    <form action="{{ route('products.index') }}"
-          method="GET"
-          class="filter-box">
+    @if(session('success'))
+        <div class="bg-green-100 border border-green-200 text-green-800 px-5 py-3 rounded-xl mb-6">
+            {{ session('success') }}
+        </div>
+    @endif
 
-        <h2>Find Your Products</h2>
+    @if(session('error'))
+        <div class="bg-red-100 border border-red-200 text-red-700 px-5 py-3 rounded-xl mb-6">
+            {{ session('error') }}
+        </div>
+    @endif
 
-        <div class="filter-grid">
+    <form method="GET" action="{{ route('products.index') }}"
+          class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
 
-            <input
-                type="text"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="Search products..."
-            >
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
 
-            <select name="category_id">
-                <option value="">All Categories</option>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Search</label>
+                <input type="text" name="search"
+                       value="{{ request('search') }}"
+                       placeholder="Search products..."
+                       class="w-full rounded-xl border-gray-300 focus:border-green-600 focus:ring-green-600">
+            </div>
 
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ request('category_id') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                <select name="category"
+                        class="w-full rounded-xl border-gray-300 focus:border-green-600 focus:ring-green-600">
+                    <option value="">All Categories</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}"
+                            {{ request('category') == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Brand</label>
+                <select name="brand"
+                        class="w-full rounded-xl border-gray-300 focus:border-green-600 focus:ring-green-600">
+                    <option value="">All Brands</option>
+                    @foreach($brands as $brand)
+                        <option value="{{ $brand->id }}"
+                            {{ request('brand') == $brand->id ? 'selected' : '' }}>
+                            {{ $brand->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Sort By</label>
+                <select name="sort"
+                        class="w-full rounded-xl border-gray-300 focus:border-green-600 focus:ring-green-600">
+                    <option value="">Default</option>
+                    <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>
+                        Price: Low to High
                     </option>
-                @endforeach
-            </select>
-
-            <select name="brand_id">
-                <option value="">All Brands</option>
-
-                @foreach($brands as $brand)
-                    <option value="{{ $brand->id }}"
-                        {{ request('brand_id') == $brand->id ? 'selected' : '' }}>
-                        {{ $brand->name }}
+                    <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>
+                        Price: High to Low
                     </option>
-                @endforeach
-            </select>
-
-            <select name="sort">
-                <option value="">Latest</option>
-
-                <option value="name"
-                    {{ request('sort') == 'name' ? 'selected' : '' }}>
-                    Name
-                </option>
-
-                <option value="price_low"
-                    {{ request('sort') == 'price_low' ? 'selected' : '' }}>
-                    Price: Low to High
-                </option>
-
-                <option value="price_high"
-                    {{ request('sort') == 'price_high' ? 'selected' : '' }}>
-                    Price: High to Low
-                </option>
-            </select>
-
+                    <option value="name_asc" {{ request('sort') == 'name_asc' ? 'selected' : '' }}>
+                        Name: A to Z
+                    </option>
+                    <option value="name_desc" {{ request('sort') == 'name_desc' ? 'selected' : '' }}>
+                        Name: Z to A
+                    </option>
+                </select>
+            </div>
         </div>
 
-        <div class="filter-actions">
-            <button type="submit" class="apply-button">
+        <div class="flex flex-wrap gap-3 mt-5">
+            <button type="submit"
+                    class="bg-green-700 text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-green-800 transition">
                 Apply Filters
             </button>
 
-            <a href="{{ route('products.index') }}" class="reset-button">
-                Reset
+            <a href="{{ route('products.index') }}"
+               class="bg-gray-100 text-gray-700 px-6 py-2.5 rounded-xl font-semibold hover:bg-gray-200 transition">
+                Clear Filters
             </a>
         </div>
-
     </form>
 
-    <!-- Products -->
-    <div class="results-header">
-        <h2>Available Products</h2>
-
-        <p class="results-count">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-gray-900">Available Products</h2>
+        <span class="text-sm text-gray-500">
             {{ $products->total() }} products found
-        </p>
+        </span>
     </div>
 
-    <div class="product-grid">
+    @if($products->count() > 0)
 
-        @forelse($products as $product)
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-            <div class="product-card">
+            @foreach($products as $product)
 
-                @if($product->image)
-                    <img
-                        src="{{ asset('storage/' . $product->image) }}"
-                        alt="{{ $product->name }}"
-                        class="product-image"
-                    >
-                @else
-                    <div class="no-image">
-                        No image available
-                    </div>
-                @endif
-
-                <div class="product-info">
-
-                    <p class="category-name">
-                        {{ $product->category->name }}
-                    </p>
-
-                    <h3>{{ $product->name }}</h3>
-
-                    <p class="brand-name">
-                        {{ $product->brand->name }}
-                    </p>
-
-                    <p class="price">
-                        {{ number_format($product->price, 3) }} TND
-                    </p>
-
-                    <p class="stock {{ $product->stock == 0 ? 'out-stock' : '' }}">
-                        @if($product->stock > 0)
-                            Stock: {{ $product->stock }}
-                        @else
-                            Out of stock
-                        @endif
-                    </p>
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col">
 
                     <a href="{{ route('products.show', $product->id) }}"
-                       class="view-button">
-                        View Details
+                       class="block bg-gray-100 h-52 overflow-hidden">
+
+                        @if($product->image)
+                            <img src="{{ asset('storage/' . $product->image) }}"
+                                 alt="{{ $product->name }}"
+                                 class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        @else
+                            <div class="w-full h-full flex items-center justify-center text-6xl">
+                                💊
+                            </div>
+                        @endif
                     </a>
 
-                    @if(auth()->check() && auth()->user()->role === 'admin')
+                    <div class="p-5 flex flex-col flex-grow">
 
-                        <div class="admin-actions">
+                        <div class="flex justify-between items-start gap-2 mb-2">
+                            <span class="text-xs font-semibold bg-green-50 text-green-700 px-3 py-1 rounded-full">
+                                {{ $product->category->name }}
+                            </span>
 
-                            <a href="{{ route('products.edit', $product->id) }}"
-                               class="edit-button">
-                                Edit
-                            </a>
-
-                            <form action="{{ route('products.destroy', $product->id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Are you sure you want to delete this product?')">
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit" class="delete-button">
-                                    Delete
-                                </button>
-                            </form>
-
+                            @if($product->stock > 0)
+                                <span class="text-xs text-green-700 font-semibold">In Stock</span>
+                            @else
+                                <span class="text-xs text-red-600 font-semibold">Out of Stock</span>
+                            @endif
                         </div>
 
-                    @endif
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">
+                            {{ $product->name }}
+                        </h3>
 
+                        <p class="text-sm text-gray-500 mb-2">
+                            {{ $product->brand->name }}
+                        </p>
+
+                        @if($product->reviews->count() > 0)
+                            <div class="flex items-center gap-1 text-sm mb-3">
+                                <span class="text-yellow-500">★</span>
+                                <span class="font-semibold text-gray-700">
+                                    {{ number_format($product->reviews->avg('rating'), 1) }}
+                                </span>
+                                <span class="text-gray-400">
+                                    ({{ $product->reviews->count() }} reviews)
+                                </span>
+                            </div>
+                        @else
+                            <p class="text-sm text-gray-400 mb-3">No reviews yet</p>
+                        @endif
+
+                        <div class="mt-auto">
+                            <p class="text-2xl font-bold text-green-700 mb-4">
+                                {{ number_format($product->price, 3) }}
+                                <span class="text-sm font-medium text-gray-500">TND</span>
+                            </p>
+
+                            <a href="{{ route('products.show', $product->id) }}"
+                               class="block text-center bg-green-700 text-white py-2.5 rounded-xl font-semibold hover:bg-green-800 transition">
+                                View Details
+                            </a>
+
+                            @if(auth()->check() && auth()->user()->role === 'admin')
+                                <div class="flex gap-2 mt-3">
+                                    <a href="{{ route('products.edit', $product->id) }}"
+                                       class="flex-1 text-center bg-blue-50 text-blue-700 py-2 rounded-lg text-sm font-semibold hover:bg-blue-100">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{{ route('products.destroy', $product->id) }}"
+                                          class="flex-1"
+                                          onsubmit="return confirm('Are you sure you want to delete this product?')">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="w-full bg-red-50 text-red-600 py-2 rounded-lg text-sm font-semibold hover:bg-red-100">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
                 </div>
 
-            </div>
+            @endforeach
 
-        @empty
+        </div>
 
-            <div class="empty">
-                No products found. Try changing your search or filters.
-            </div>
+        <div class="mt-10">
+            {{ $products->links() }}
+        </div>
 
-        @endforelse
+    @else
 
-    </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-12 text-center">
+            <div class="text-6xl mb-4">🔍</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">No products found</h3>
+            <p class="text-gray-500">Try changing your search or filters.</p>
+        </div>
 
-    <div class="pagination">
-        {{ $products->links() }}
-    </div>
+    @endif
 
 </main>
 
-<footer>
-    PharmaCare © {{ date('Y') }}. All rights reserved.
+<footer class="bg-gray-900 text-gray-300 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+        <p class="font-bold text-white text-xl mb-2">PharmaCare</p>
+        <p class="text-sm">Your health, our priority.</p>
+        <p class="text-xs text-gray-500 mt-4">© {{ date('Y') }} PharmaCare. All rights reserved.</p>
+    </div>
 </footer>
 
 </body>

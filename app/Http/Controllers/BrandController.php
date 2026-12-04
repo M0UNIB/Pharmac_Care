@@ -83,6 +83,12 @@ class BrandController extends Controller
     public function destroy(string $id)
     {
         $brand = Brand::findOrFail($id);
+
+        if ($brand->products()->exists()) {
+            return redirect()->route('brands.index')
+                ->with('error', 'Cannot delete this brand because it has products.');
+        }
+
         $brand->delete();
 
         return redirect()->route('brands.index')

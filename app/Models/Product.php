@@ -36,6 +36,11 @@ class Product extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function favorites()
+    {
+        return $this->belongsToMany(User::class, 'favorites');
+    }
+
     public function cartItems(): HasMany
     {
         return $this->hasMany(CartItem::class);

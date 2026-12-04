@@ -84,6 +84,12 @@ class CategoryController extends Controller
     public function destroy(string $id)
     {
         $category = Category::findOrFail($id);
+
+        if ($category->products()->exists()) {
+            return redirect()->route('categories.index')
+                ->with('error', 'Cannot delete this category because it has products.');
+        }
+
         $category->delete();
 
         return redirect()->route('categories.index')
